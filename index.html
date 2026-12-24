@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
+<title>OBSIDIAN ROAST — Luxury Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0c0a09;color:#ece5db;font-family:Jost,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button,input,select{min-height:40px;font:inherit}button{cursor:pointer}img{display:block;max-width:100%}a{color:inherit}
+:root{--copper:#c47b4a;--copper2:#e8a66c;--line:#2e2721;--mut:#a89a8c;--panel:#141110}
+/* left rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:72px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;z-index:40;background:rgba(12,10,9,.92);backdrop-filter:blur(10px)}
+.rail .mark{font-family:Marcellus,serif;font-size:22px;color:var(--copper2);border:1px solid var(--copper);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.rail nav{display:flex;flex-direction:column;gap:28px}.rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);padding:6px 10px}.rail nav a:hover{color:var(--copper2)}
+.bagbtn{background:none;border:1px solid var(--line);color:#ece5db;border-radius:50%;width:46px;height:46px;font-size:11px;letter-spacing:.05em}.bagbtn b{color:var(--copper2)}
+main{margin-left:72px}
+/* hero asymmetric */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;position:relative}
+.hero-copy{padding:9vh 5vw 8vh 6vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.est{letter-spacing:.4em;font-size:11px;text-transform:uppercase;color:var(--copper2)}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(56px,8.5vw,128px);line-height:.95;margin:22px 0 8px}
+h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--copper2);text-transform:lowercase}
+.hero-copy p{color:var(--mut);font-size:18px;line-height:1.7;max-width:480px;font-weight:300}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{background:var(--copper);color:#140d08;border:0;padding:15px 30px;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600}
+.btn:hover{background:var(--copper2)}.btn.ghost{background:transparent;color:#ece5db;border:1px solid #4a3d31}.btn.ghost:hover{border-color:var(--copper)}
+.hero-img{position:relative;min-height:520px}.hero-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0a09 0%,transparent 28%)}
+.hero-tag{position:absolute;z-index:3;left:-70px;bottom:64px;background:#171210;border:1px solid var(--line);padding:18px 22px;max-width:280px}
+.hero-tag b{font-family:Marcellus,serif;font-size:28px;color:var(--copper2);display:block}.hero-tag span{color:var(--mut);font-size:13px;line-height:1.5}
+.steam{position:absolute;right:8%;top:6%;font-family:"Cormorant Garamond",serif;font-style:italic;color:#d8c9b8;font-size:20px;writing-mode:vertical-rl;letter-spacing:.2em;z-index:3}
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite;font-family:Marcellus,serif;letter-spacing:.3em;font-size:13px;color:var(--mut)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:100px 6vw}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+h2{font-family:Marcellus,serif;font-weight:400;font-size:clamp(38px,5vw,64px);margin:10px 0;line-height:1.05}
+.kick{letter-spacing:.38em;font-size:11px;text-transform:uppercase;color:var(--copper2)}
+.sec-head p{color:var(--mut);max-width:420px;line-height:1.7;font-weight:300}
+/* roast dial */
+.roast{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.roast-img{min-height:560px;position:relative}.roast-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.roast-panel{padding:48px;background:var(--panel)}
+.blend-name{font-family:Marcellus,serif;font-size:42px;margin:6px 0}
+.origin{color:var(--copper2);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.notes{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:#d8c9b8;line-height:1.4}
+input[type=range]{width:100%;accent-color:var(--copper);height:44px}
+.scale{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.bars{margin:28px 0;display:grid;gap:14px}.bar{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:12px;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.track{height:3px;background:#2c241d}.fill{height:100%;background:linear-gradient(90deg,var(--copper),var(--copper2));transition:width .7s cubic-bezier(.22,1,.36,1)}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.price{font-family:Marcellus,serif;font-size:34px}.price small{font-size:13px;color:var(--mut);font-family:Jost}
+.seg{display:flex;border:1px solid #4a3d31}.seg button{background:none;border:0;color:var(--mut);padding:10px 16px;font-size:12px;letter-spacing:.12em}.seg button.on{background:var(--copper);color:#140d08;font-weight:600}
+/* shop rows */
+.row{display:grid;grid-template-columns:70px 1.4fr 1fr auto auto;gap:22px;align-items:center;padding:26px 10px;border-top:1px solid var(--line);transition:background .3s,padding .3s}
+.row:last-child{border-bottom:1px solid var(--line)}.row:hover{background:#161210;padding-left:22px}
+.row .no{font-family:Marcellus,serif;color:var(--copper);font-size:20px}
+.row h3{font-family:Marcellus,serif;font-weight:400;font-size:26px;margin:0 0 4px}.row p{margin:0;color:var(--mut);font-weight:300}
+.row .tag{color:var(--copper2);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.row .amt{font-family:Marcellus,serif;font-size:22px;white-space:nowrap}
+.add{background:none;border:1px solid var(--copper);color:var(--copper2);padding:11px 20px;letter-spacing:.15em;text-transform:uppercase;font-size:11px}.add:hover{background:var(--copper);color:#140d08}
+/* brew lab */
+.brew{background:#100d0b;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.brew img{width:100%;height:560px;object-fit:cover}
+.timerwrap{display:flex;align-items:center;gap:34px;flex-wrap:wrap;margin-top:30px}
+.ring{position:relative;width:190px;height:190px;flex:none}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:5}.ring .bg{stroke:#2c241d}.ring .fg{stroke:var(--copper2);stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ring .t b{font-family:Marcellus,serif;font-size:44px;font-weight:400}.ring .t span{display:block;font-size:10px;letter-spacing:.3em;color:var(--mut);text-transform:uppercase}
+.steps{list-style:none;padding:0;margin:26px 0;display:grid;gap:12px;color:var(--mut);font-weight:300}
+.steps li{padding:12px 16px;border:1px solid var(--line);transition:.3s}.steps li.on{border-color:var(--copper);color:#ece5db;background:#1a1410}.steps li.done{color:var(--copper2)}
+/* ritual / subscription */
+.ritual{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center}
+.ritual img{width:100%;height:520px;object-fit:cover}
+.toggle{display:flex;gap:12px;margin:24px 0}.toggle button{flex:1;background:none;border:1px solid #4a3d31;color:var(--mut);padding:16px;text-align:left}.toggle button.on{border-color:var(--copper);color:#ece5db;background:#1a1410}.toggle b{display:block;font-family:Marcellus,serif;font-size:20px;font-weight:400;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:36px}
+.stats div{padding:22px 14px 0 0}.stats b{font-family:Marcellus,serif;font-size:36px;font-weight:400;color:var(--copper2);display:block}.stats span{color:var(--mut);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+footer{padding:70px 6vw 90px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:var(--mut)}
+footer .big{font-family:Marcellus,serif;font-size:clamp(34px,5vw,58px);color:#ece5db;line-height:1.1}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:.3s;z-index:50}.overlay.open{opacity:1;pointer-events:auto}
+.drawer{visibility:hidden;position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:#151110;border-left:1px solid var(--line);z-index:60;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);padding:28px;display:flex;flex-direction:column;padding-bottom:max(28px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer.open{transform:none;visibility:visible}.drawer h3{font-family:Marcellus,serif;font-weight:400;font-size:30px;margin:0}
+.dhead{display:flex;justify-content:space-between;align-items:center}.x{background:none;border:1px solid var(--line);color:#ece5db;width:42px;height:42px;border-radius:50%}
+.items{flex:1;overflow:auto;margin:22px 0}.item{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item small{color:var(--mut);display:block}.qty{display:flex;gap:8px;align-items:center}.qty button{width:36px;height:36px;background:none;border:1px solid #4a3d31;color:#ece5db}
+.total{display:flex;justify-content:space-between;font-family:Marcellus,serif;font-size:24px;padding:16px 0}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--copper);color:#140d08;padding:14px 24px;font-weight:600;z-index:80;transition:.4s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:1;transform:none;transition:opacity .9s,transform .9s cubic-bezier(.22,1,.36,1)}
+@media(max-width:900px){
+.rail{width:100%;height:62px;bottom:auto;flex-direction:row;padding:0 16px;border-right:0;border-bottom:1px solid var(--line)}
+.rail nav{flex-direction:row;gap:4px}.rail nav a{writing-mode:horizontal-tb;transform:none;letter-spacing:.12em;padding:10px 7px}
+main{margin-left:0;padding-top:62px}.hero{grid-template-columns:1fr;min-height:auto}
+.hero-copy{padding:56px 22px 40px}.hero-img{min-height:62svh}.hero-img:after{background:linear-gradient(180deg,#0c0a09,transparent 30%)}
+.hero-tag{left:16px;bottom:16px}section{padding:70px 20px}
+.roast,.brew,.ritual{grid-template-columns:1fr}.roast-img{min-height:340px}.roast-panel{padding:30px 22px}
+.row{grid-template-columns:1fr auto;gap:8px 16px}.row .no{display:none}.row .tag{grid-column:1}.row .amt{grid-row:1;grid-column:2}.add{grid-column:1/-1;width:100%}
+.brew img,.ritual img{height:360px}.stats b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<aside class="rail">
+ <div class="mark">O</div>
+ <nav><a href="#roast">Roast</a><a href="#collection">Collection</a><a href="#brew">Brew Lab</a><a href="#ritual">Ritual</a></nav>
+ <button class="bagbtn" id="openBag" aria-label="Open bag">BAG <b id="bagCount">0</b></button>
+</aside>
+<main>
+<header class="hero">
+ <div class="hero-copy">
+  <div class="est">Obsidian Roast · Est. 2016</div>
+  <h1>Coffee,<br>cut like<br><em>black stone.</em></h1>
+  <p>Single-origin lots, roasted in small copper drums and rested fourteen days before they ever meet water. No noise. No shortcuts. Just depth you can taste in the silence after the first sip.</p>
+  <div class="cta"><a href="#collection"><button class="btn">Shop the collection</button></a><a href="#brew"><button class="btn ghost">Enter brew lab</button></a></div>
+ </div>
+ <div class="hero-img"><img src="assets/img1.jpg" alt="Matte black cup of espresso with golden crema on dark stone">
+  <div class="steam">roasted in copper · rested in oak</div>
+  <div class="hero-tag"><b>92.4</b><span>Average cup score across this season's four lots, graded blind by three Q-graders.</span></div>
+ </div>
+</header>
+<div class="marquee" aria-hidden="true"><div>ETHIOPIA YIRGACHEFFE ✦ COLOMBIA HUILA ✦ SUMATRA MANDHELING ✦ BRAZIL CERRADO ✦ ETHIOPIA YIRGACHEFFE ✦ COLOMBIA HUILA ✦ SUMATRA MANDHELING ✦ BRAZIL CERRADO ✦&nbsp;</div></div>
+
+<section id="roast" class="reveal">
+ <div class="sec-head"><div><div class="kick">01 — The Roast Dial</div><h2>Turn the dial.<br>Find your darkness.</h2></div>
+ <p>Slide from a bright, floral light roast to our signature obsidian dark. Notes, body and price update as you move.</p></div>
+ <div class="roast">
+  <div class="roast-img"><img src="assets/img2.jpg" alt="Freshly roasted coffee beans tumbling from a copper roaster"></div>
+  <div class="roast-panel">
+   <div class="origin" id="blendOrigin">Ethiopia · Yirgacheffe</div>
+   <div class="blend-name" id="blendName">First Light</div>
+   <p class="notes" id="blendNotes">“Jasmine, bergamot and white peach — a sunrise in the cup.”</p>
+   <label class="kick" for="dial">Roast level</label>
+   <input type="range" id="dial" min="0" max="3" step="1" value="0" aria-label="Roast level">
+   <div class="scale"><span>Light</span><span>Medium</span><span>Dark</span><span>Obsidian</span></div>
+   <div class="bars" id="bars"></div>
+   <div class="seg" id="sizeSeg" role="group" aria-label="Bag size">
+     <button data-mult="1" data-label="250g" class="on">250g</button><button data-mult="1.8" data-label="500g">500g</button><button data-mult="3.2" data-label="1kg">1kg</button>
+   </div>
+   <div class="price-row"><div class="price" id="blendPrice">Rs 4,850 <small>/ 250g</small></div>
+   <button class="btn" id="addBlend">Add to bag</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="collection" class="reveal">
+ <div class="sec-head"><div><div class="kick">02 — The Collection</div><h2>Four lots.<br>Nothing filler.</h2></div>
+ <p>Every lot is traceable to a single farm and a single harvest week. When a lot ends, it ends.</p></div>
+ <div id="rows"></div>
+</section>
+
+<section id="brew" class="brew reveal">
+ <div><div class="kick">03 — Brew Lab</div><h2>The 28-second<br>extraction.</h2>
+ <p style="color:var(--mut);line-height:1.7;font-weight:300">Our house espresso recipe: 18g in, 36g out, 93°C. Start the timer and follow each phase — the steps light up as the shot pulls.</p>
+ <div class="timerwrap">
+  <div class="ring"><svg width="190" height="190"><circle class="bg" cx="95" cy="95" r="86"></circle><circle class="fg" id="ringFg" cx="95" cy="95" r="86" stroke-dasharray="540" stroke-dashoffset="540"></circle></svg>
+  <div class="t"><div><b id="time">0.0</b><span>seconds</span></div></div></div>
+  <div><button class="btn" id="startTimer">Start extraction</button><br><br><button class="btn ghost" id="resetTimer">Reset</button></div>
+ </div>
+ <ol class="steps" id="steps">
+  <li data-from="0" data-to="6">0–6s · Pre-infusion — first dark drops appear</li>
+  <li data-from="6" data-to="16">6–16s · The stream turns to warm honey</li>
+  <li data-from="16" data-to="24">16–24s · Tiger-striping, crema builds</li>
+  <li data-from="24" data-to="28">24–28s · Blonding begins — cut the shot</li>
+ </ol></div>
+ <img src="assets/img3.jpg" alt="Barista pouring latte art from a copper pitcher into a black cup">
+</section>
+
+<section id="ritual" class="ritual reveal">
+ <img src="assets/img4.jpg" alt="Three matte black Obsidian Roast coffee bags with copper labels">
+ <div><div class="kick">04 — The Ritual</div><h2>Fresh beans,<br>on your rhythm.</h2>
+ <p style="color:var(--mut);line-height:1.7;font-weight:300">Choose a cadence and we roast to order — never before. Pause or skip any delivery with one tap.</p>
+ <div class="toggle" id="cadence">
+  <button data-save="0" class="on"><b>Every 2 weeks</b>For daily drinkers · save 10%</button>
+  <button data-save="1"><b>Monthly</b>For slow mornings · save 5%</button>
+ </div>
+ <div class="price-row"><div class="price" id="subPrice">Rs 4,365 <small>/ delivery</small></div>
+ <button class="btn" id="addSub">Start ritual</button></div>
+ <div class="stats"><div><b>14</b><span>Days rested</span></div><div><b>4</b><span>Farms only</span></div><div><b>48h</b><span>Roast to door</span></div></div>
+ </div>
+</section>
+
+<footer>
+ <div class="big">OBSIDIAN<br>ROAST</div>
+ <div>Roastery &amp; tasting bar<br>14 Copper Lane, open Tue–Sun<br>hello@obsidianroast.example</div>
+ <div>Wholesale · Private lots<br>Barista training · Gift cards</div>
+</footer>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+ <div class="dhead"><h3>Your bag</h3><button class="x" id="closeBag" aria-label="Close bag">✕</button></div>
+ <div class="items" id="items"><p style="color:var(--mut)">Your bag is empty. The dial is waiting.</p></div>
+ <div class="total"><span>Total</span><span id="total">Rs 0</span></div>
+ <button class="btn" id="checkout" style="width:100%">Place order</button>
+ <p id="orderMsg" style="color:var(--copper2);min-height:22px;text-align:center"></p>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+var blends=[
+ {name:"First Light",origin:"Ethiopia · Yirgacheffe",notes:"“Jasmine, bergamot and white peach — a sunrise in the cup.”",price:4850,bars:{Acidity:92,Body:45,Sweetness:78,Intensity:40}},
+ {name:"Copper Hour",origin:"Colombia · Huila",notes:"“Caramel, red plum and cocoa nib — golden-hour warmth.”",price:4450,bars:{Acidity:68,Body:66,Sweetness:85,Intensity:60}},
+ {name:"Ember",origin:"Brazil · Cerrado",notes:"“Toasted hazelnut, dark chocolate and molasses.”",price:3950,bars:{Acidity:38,Body:82,Sweetness:72,Intensity:80}},
+ {name:"Obsidian No. 9",origin:"Sumatra · Mandheling",notes:"“Black cherry, cedar smoke and a finish like dark stone.”",price:5250,bars:{Acidity:22,Body:96,Sweetness:58,Intensity:98}}
+];
+var lots=[
+ {name:"First Light",desc:"Washed heirloom, 2,100m — jasmine & bergamot",tag:"Floral · Bright",price:4850},
+ {name:"Copper Hour",desc:"Honey-process Caturra — caramel & red plum",tag:"Balanced · Sweet",price:4450},
+ {name:"Ember",desc:"Natural Yellow Bourbon — hazelnut & cocoa",tag:"Round · Comforting",price:3950},
+ {name:"Obsidian No. 9",desc:"Wet-hulled Mandheling — smoke & black cherry",tag:"Dark · Signature",price:5250}
+];
+var fmt=function(n){return "Rs "+Math.round(n).toLocaleString("en-US")};
+var dial=document.getElementById('dial'),mult=1,sizeLabel="250g",cur=0;
+function renderBlend(){
+ var b=blends[cur];
+ document.getElementById('blendName').textContent=b.name;
+ document.getElementById('blendOrigin').textContent=b.origin;
+ document.getElementById('blendNotes').textContent=b.notes;
+ document.getElementById('blendPrice').innerHTML=fmt(b.price*mult)+" <small>/ "+sizeLabel+"</small>";
+ var html="";
+ for(var k in b.bars){html+='<div class="bar"><span>'+k+'</span><div class="track"><div class="fill" style="width:'+b.bars[k]+'%"></div></div><span>'+b.bars[k]+'</span></div>'}
+ document.getElementById('bars').innerHTML=html;
+}
+dial.addEventListener('input',function(){cur=+dial.value;renderBlend()});
+document.getElementById('sizeSeg').addEventListener('click',function(e){
+ if(e.target.tagName!=='BUTTON')return;
+ var bs=this.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
+ e.target.classList.add('on');mult=+e.target.dataset.mult;sizeLabel=e.target.dataset.label;renderBlend();
+});
+renderBlend();
+/* shop rows */
+var rows=document.getElementById('rows');
+lots.forEach(function(l,i){
+ var d=document.createElement('div');d.className='row';
+ d.innerHTML='<div class="no">0'+(i+1)+'</div><div><h3>'+l.name+'</h3><p>'+l.desc+'</p></div><div class="tag">'+l.tag+'</div><div class="amt">'+fmt(l.price)+'</div>';
+ var btn=document.createElement('button');btn.className='add';btn.textContent='Add to bag';
+ btn.onclick=function(){addToBag(l.name+" · 250g",l.price)};
+ d.appendChild(btn);rows.appendChild(d);
+});
+/* bag */
+var bag=[];
+function addToBag(name,price){
+ var f=null;bag.forEach(function(x){if(x.name===name)f=x});
+ if(f)f.qty++;else bag.push({name:name,price:price,qty:1});
+ renderBag();toast(name+" added to your bag");
+}
+function renderBag(){
+ var box=document.getElementById('items'),count=0,total=0;
+ if(!bag.length){box.innerHTML='<p style="color:var(--mut)">Your bag is empty. The dial is waiting.</p>'}
+ else{
+  box.innerHTML="";
+  bag.forEach(function(x,i){
+   count+=x.qty;total+=x.price*x.qty;
+   var d=document.createElement('div');d.className='item';
+   d.innerHTML='<div>'+x.name+'<small>'+fmt(x.price)+' each</small></div>';
+   var q=document.createElement('div');q.className='qty';
+   var minus=document.createElement('button');minus.textContent='−';minus.setAttribute('aria-label','Decrease quantity');
+   var span=document.createElement('span');span.textContent=x.qty;
+   var plus=document.createElement('button');plus.textContent='+';plus.setAttribute('aria-label','Increase quantity');
+   minus.onclick=function(){x.qty--;if(x.qty<1)bag.splice(i,1);renderBag()};
+   plus.onclick=function(){x.qty++;renderBag()};
+   q.appendChild(minus);q.appendChild(span);q.appendChild(plus);
+   var amt=document.createElement('div');amt.textContent=fmt(x.price*x.qty);
+   d.appendChild(q);d.appendChild(amt);box.appendChild(d);
+  });
+ }
+ document.getElementById('bagCount').textContent=count;
+ document.getElementById('total').textContent=fmt(total);
+}
+document.getElementById('addBlend').onclick=function(){addToBag(blends[cur].name+" · "+sizeLabel,Math.round(blends[cur].price*mult))};
+var drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+function openBag(o){drawer.classList.toggle('open',o);overlay.classList.toggle('open',o)}
+document.getElementById('openBag').onclick=function(){openBag(true)};
+document.getElementById('closeBag').onclick=function(){openBag(false)};
+overlay.onclick=function(){openBag(false)};
+document.getElementById('checkout').onclick=function(){
+ if(!bag.length){document.getElementById('orderMsg').textContent="Add a lot first — then we roast.";return}
+ var total=bag.reduce(function(s,x){return s+x.price*x.qty},0);
+ document.getElementById('orderMsg').textContent="Order placed · "+fmt(total)+" · Roasting within 48 hours. Thank you.";
+ bag=[];renderBag();
+};
+/* subscription */
+var subBase=4850,subSave=.10,subLabel="Every 2 weeks";
+function renderSub(){document.getElementById('subPrice').innerHTML=fmt(subBase*(1-subSave))+" <small>/ delivery</small>"}
+document.getElementById('cadence').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var bs=this.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on');
+ b.classList.add('on');subSave=b.dataset.save==="0"?.10:.05;subLabel=b.dataset.save==="0"?"Every 2 weeks":"Monthly";renderSub();
+});
+renderSub();
+document.getElementById('addSub').onclick=function(){addToBag("Ritual subscription · "+subLabel,Math.round(subBase*(1-subSave)))};
+/* brew timer */
+var timer=null,startAt=0,elapsed=0;
+var timeEl=document.getElementById('time'),ring=document.getElementById('ringFg'),steps=document.querySelectorAll('#steps li');
+function paint(){
+ timeEl.textContent=elapsed.toFixed(1);
+ ring.style.strokeDashoffset=540-(540*Math.min(elapsed,28)/28);
+ steps.forEach(function(li){
+  var f=+li.dataset.from,t=+li.dataset.to;
+  li.classList.toggle('on',elapsed>=f&&elapsed<t);
+  li.classList.toggle('done',elapsed>=t);
+ });
+}
+document.getElementById('startTimer').onclick=function(){
+ if(timer){clearInterval(timer);timer=null;this.textContent="Resume extraction";return}
+ if(elapsed>=28)elapsed=0;
+ startAt=Date.now()-elapsed*1000;this.textContent="Pause";
+ var btn=this;
+ timer=setInterval(function(){
+  elapsed=(Date.now()-startAt)/1000;
+  if(elapsed>=28){elapsed=28;clearInterval(timer);timer=null;btn.textContent="Start extraction";toast("Shot complete — 36g out. Taste it now.")}
+  paint();
+ },50);
+};
+document.getElementById('resetTimer').onclick=function(){
+ if(timer)clearInterval(timer);timer=null;elapsed=0;
+ document.getElementById('startTimer').textContent="Start extraction";paint();
+};
+paint();
+/* toast + reveal */
+var toastEl=document.getElementById('toast'),toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('show')},2600)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+renderBag();
+</script></body></html>
